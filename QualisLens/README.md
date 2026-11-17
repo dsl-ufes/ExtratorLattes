@@ -25,6 +25,20 @@ QualisConferencia.get_estrato(venue, ano=None, sigla=None)
 Sem `ano`, a API emite um aviso de depreciação e usa a semântica da base
 2017–2020.
 
+## Executar a partir de currículos Lattes
+
+Para classificar eventos sem rodar a pipeline PPGI, gere a entrada a partir
+dos XMLs e chame o CLI (a partir da raiz do repositório):
+
+```bash
+python QualisLens/scripts/extrair_eventos_lattes.py <dir_curriculos> entrada.csv --ano-inicio 2023 --ano-fim 2024
+python -m QualisLens --entrada entrada.csv --saida saida.csv
+```
+
+A extração inclui somente trabalhos completos. A saída `saida.csv` traz o
+estrato e o diagnóstico de cada trabalho. Os casos sem decisão automática
+ficam em `saida_revisao.csv`.
+
 ## Bases e atualização
 
 As bases canônicas estão em `base/`. `base/metadata.json` registra origem,

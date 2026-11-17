@@ -37,6 +37,24 @@ publicações canônicas
 - `PPGI/`: comandos da pipeline de avaliação do PPGI.
 - `PIIC/`: aplicação independente para editais de iniciação científica.
 
+## Executar a deduplicação ou o Qualis de eventos isoladamente
+
+A Parte 1 do PPGI roda as duas etapas em sequência. Para rodar cada uma
+sozinha a partir de uma pasta de XMLs Lattes (a partir da raiz do
+repositório):
+
+```bash
+# Qualis de eventos (QualisLens)
+python QualisLens/scripts/extrair_eventos_lattes.py <dir_curriculos> entrada.csv
+python -m QualisLens --entrada entrada.csv --saida saida.csv
+
+# Deduplicação, sem Qualis
+python Deduplicacao/scripts/deduplicar_lattes.py <dir_curriculos> <dir_saida>
+```
+
+Sem o Qualis, eventos sem DOI não têm identidade de evento. Por isso a
+deduplicação isolada pode agrupar menos publicações que a Parte 1.
+
 ## Executar o PPGI
 
 Crie e ative um ambiente virtual na raiz do repositório, depois instale as
